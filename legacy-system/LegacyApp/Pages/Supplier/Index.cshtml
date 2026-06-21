@@ -1,0 +1,49 @@
+@page
+@model LegacyApp.Pages.Supplier.IndexModel
+@{
+    ViewData["Title"] = "取引先マスタ";
+}
+
+<div class="page-title">取引先マスタ一覧</div>
+
+<div class="toolbar">
+    検索: <input type="text" id="searchBox" placeholder="取引先名・コードで検索" style="width:200px;" onkeyup="filterTable()" />
+    <span style="margin-left:16px;color:#666;">件数: @Model.Suppliers.Count 件</span>
+</div>
+
+<table class="data-grid" id="supplierTable">
+    <thead>
+        <tr>
+            <th>取引先コード</th>
+            <th>取引先名</th>
+            <th>住所</th>
+            <th>電話番号</th>
+            <th>担当者</th>
+            <th>メールアドレス</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Suppliers)
+        {
+            <tr>
+                <td>@s.Code</td>
+                <td>@s.Name</td>
+                <td>@s.Address</td>
+                <td>@s.Phone</td>
+                <td>@s.ContactPerson</td>
+                <td>@s.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+function filterTable() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    document.querySelectorAll('#supplierTable tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+</script>
+}

@@ -1,0 +1,44 @@
+@page
+@model LegacyApp.Pages.Order.IndexModel
+@{
+    ViewData["Title"] = "発注一覧";
+}
+
+<div class="page-title">発注管理 &gt; 発注一覧</div>
+
+<div class="toolbar">
+    <a href="/Order/Create" class="btn btn-primary">新規発注登録</a>
+    <span style="margin-left:16px;color:#666;">件数: @Model.Orders.Count 件</span>
+</div>
+
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th>発注番号</th>
+            <th>発注日</th>
+            <th>取引先名</th>
+            <th>品目名</th>
+            <th>数量</th>
+            <th>単価</th>
+            <th>合計金額</th>
+            <th>ステータス</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.OrderNo</td>
+                <td>@order.OrderDate.ToString("yyyy/MM/dd")</td>
+                <td>@order.SupplierName</td>
+                <td>@order.ItemName</td>
+                <td style="text-align:right;">@order.Quantity.ToString("N0")</td>
+                <td style="text-align:right;">¥@order.UnitPrice.ToString("N0")</td>
+                <td style="text-align:right;">¥@order.TotalAmount.ToString("N0")</td>
+                <td><span class="status-badge status-@order.Status">@order.Status</span></td>
+                <td><a href="#" style="color:#00008b;">詳細</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

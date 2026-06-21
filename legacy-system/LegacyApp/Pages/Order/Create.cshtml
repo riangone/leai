@@ -1,0 +1,91 @@
+@page
+@model LegacyApp.Pages.Order.CreateModel
+@{
+    ViewData["Title"] = "新規発注登録";
+}
+
+<div class="page-title">発注管理 &gt; 新規発注登録</div>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="message-success">@Model.SuccessMessage</div>
+}
+
+<form method="post" id="orderForm">
+    <table class="form-table">
+        <tr>
+            <td class="label-cell required">発注番号</td>
+            <td><input type="text" id="txtOrderNo" name="Input.OrderNo" value="@Model.Input.OrderNo" placeholder="自動採番" readonly style="background:#f0f0f0;" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell required">発注日</td>
+            <td><input type="date" id="txtOrderDate" name="Input.OrderDate" value="@Model.Input.OrderDate" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell required">取引先コード</td>
+            <td>
+                <input type="text" id="txtSupplierCode" name="Input.SupplierCode" value="@Model.Input.SupplierCode" style="width:100px;" />
+                <input type="button" class="btn btn-secondary" value="検索" onclick="searchSupplier()" />
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell required">取引先名</td>
+            <td><input type="text" id="txtSupplierName" name="Input.SupplierName" value="@Model.Input.SupplierName" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell required">品目名</td>
+            <td><input type="text" id="txtItemName" name="Input.ItemName" value="@Model.Input.ItemName" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell required">数量</td>
+            <td><input type="number" id="txtQuantity" name="Input.Quantity" value="@Model.Input.Quantity" min="1" style="width:100px;" onchange="calcTotal()" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell required">単価 (円)</td>
+            <td><input type="number" id="txtUnitPrice" name="Input.UnitPrice" value="@Model.Input.UnitPrice" min="0" style="width:150px;" onchange="calcTotal()" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell">合計金額 (円)</td>
+            <td><input type="text" id="txtTotalAmount" name="Input.TotalAmount" value="@Model.Input.TotalAmount" readonly style="background:#f0f0f0;width:150px;" /></td>
+        </tr>
+        <tr>
+            <td class="label-cell">備考</td>
+            <td><textarea id="txtRemarks" name="Input.Remarks">@Model.Input.Remarks</textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align:center;padding:10px;background:#f8f8f8;">
+                <button type="submit" class="btn btn-primary">登録</button>
+                <a href="/Order" class="btn btn-secondary" style="text-decoration:none;display:inline-block;">戻る</a>
+            </td>
+        </tr>
+    </table>
+</form>
+
+@section Scripts {
+<script>
+function calcTotal() {
+    const qty = parseFloat(document.getElementById('txtQuantity').value) || 0;
+    const price = parseFloat(document.getElementById('txtUnitPrice').value) || 0;
+    document.getElementById('txtTotalAmount').value = (qty * price).toLocaleString();
+}
+
+function searchSupplier() {
+    const code = document.getElementById('txtSupplierCode').value;
+    if (!code) return;
+    fetch('/api/db/suppliers?search=' + encodeURIComponent(code))
+        .then(r => r.json())
+        .then(data => {
+            if (data.length > 0) {
+                document.getElementById('txtSupplierName').value = data[0].name;
+            } else {
+                alert('取引先が見つかりません');
+            }
+        });
+}
+
+// Initialize date
+if (!document.getElementById('txtOrderDate').value) {
+    document.getElementById('txtOrderDate').value = new Date().toISOString().split('T')[0];
+}
+</script>
+}

@@ -1,0 +1,22 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.db-shm
+*.db-wal
+
+# Keep .db files (seed data)
+!*.db
+
+# Environment / secrets
+appsettings.local.json
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,178 @@
+/* レガシシステム風スタイル - IE6時代の雰囲気 */
+body {
+    font-family: "MS UI Gothic", "ＭＳ Ｐゴシック", Arial, sans-serif;
+    font-size: 12px;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    color: #000;
+}
+
+.header {
+    background: linear-gradient(to bottom, #4a7eba, #2a5a9a);
+    color: white;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 2px solid #1a4a7a;
+}
+
+.nav {
+    background-color: #e0e0e0;
+    border-bottom: 1px solid #999;
+    padding: 4px 8px;
+}
+
+.nav a {
+    color: #00008b;
+    text-decoration: underline;
+    margin-right: 16px;
+    font-size: 12px;
+}
+
+.nav a:hover { color: #ff0000; }
+
+.content {
+    padding: 12px;
+}
+
+.page-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #003366;
+    border-bottom: 2px solid #4a7eba;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+/* WebForms 風テーブルフォーム */
+.form-table {
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid #999;
+    width: 100%;
+    max-width: 700px;
+}
+
+.form-table td {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    vertical-align: middle;
+}
+
+.form-table .label-cell {
+    background-color: #dce6f0;
+    font-weight: bold;
+    width: 160px;
+    color: #003366;
+}
+
+.form-table .required::after {
+    content: " ※";
+    color: red;
+}
+
+.form-table input[type="text"],
+.form-table input[type="number"],
+.form-table input[type="date"],
+.form-table select,
+.form-table textarea {
+    width: 95%;
+    padding: 2px 4px;
+    border: 1px solid #666;
+    font-family: inherit;
+    font-size: 12px;
+    background-color: #fffff0;
+}
+
+.form-table textarea {
+    height: 60px;
+    resize: vertical;
+}
+
+/* データグリッド風テーブル */
+.data-grid {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #999;
+    font-size: 11px;
+}
+
+.data-grid th {
+    background: linear-gradient(to bottom, #6a9fd8, #4a7eba);
+    color: white;
+    padding: 4px 8px;
+    text-align: left;
+    border: 1px solid #3a6aaa;
+    white-space: nowrap;
+}
+
+.data-grid td {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+}
+
+.data-grid tr:nth-child(even) td { background-color: #f5f8ff; }
+.data-grid tr:hover td { background-color: #fffacd; }
+
+/* ボタン */
+.btn {
+    padding: 4px 16px;
+    border: 1px solid #666;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-primary {
+    background: linear-gradient(to bottom, #6a9fd8, #4a7eba);
+    color: white;
+    border-color: #3a6aaa;
+}
+
+.btn-secondary {
+    background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+    color: #333;
+}
+
+.btn-primary:hover { background: linear-gradient(to bottom, #4a7eba, #2a5a9a); }
+
+/* ステータスバッジ */
+.status-badge {
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-未処理 { background: #ffeeee; color: #cc0000; border: 1px solid #cc0000; }
+.status-処理中 { background: #fff8ee; color: #cc6600; border: 1px solid #cc6600; }
+.status-完了 { background: #eeffee; color: #006600; border: 1px solid #006600; }
+.status-未払い { background: #ffeeee; color: #cc0000; border: 1px solid #cc0000; }
+.status-支払済 { background: #eeffee; color: #006600; border: 1px solid #006600; }
+
+/* エラー・情報メッセージ */
+.message-success {
+    background: #eeffee;
+    border: 1px solid #66aa66;
+    padding: 6px 10px;
+    color: #006600;
+    margin-bottom: 8px;
+}
+
+.message-error {
+    background: #ffeeee;
+    border: 1px solid #aa6666;
+    padding: 6px 10px;
+    color: #cc0000;
+    margin-bottom: 8px;
+}
+
+.toolbar {
+    margin-bottom: 8px;
+    padding: 6px;
+    background-color: #e8e8e8;
+    border: 1px solid #ccc;
+}

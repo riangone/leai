@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewData["Title"] - 業務システム Ver.3.2</title>
+    <link rel="stylesheet" href="~/css/legacy-style.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="header">
+        ■ 発注・請求管理システム　Ver.3.2　【開発部門専用】
+    </div>
+    <div class="nav">
+        <a href="/Order">発注管理</a>
+        <a href="/Order/Create">新規発注登録</a>
+        <a href="/Supplier">取引先マスタ</a>
+        <a href="/Invoice">請求書一覧</a>
+    </div>
+    <div class="content">
+        @RenderBody()
+    </div>
+    <div style="background:#e0e0e0;border-top:1px solid #999;padding:4px 8px;font-size:10px;color:#666;margin-top:20px;">
+        Copyright &copy; 1998-2024 業務システム開発部　All Rights Reserved.
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

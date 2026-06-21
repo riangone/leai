@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "LeAI - Legacy System AI Assistant",
+  "version": "1.0.0",
+  "description": "OCR・Web検索でレガシシステムのフォームを自動入力するAIアシスタント",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:5100/*"],
+      "js": ["content/form-filler.js", "content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "side-panel/panel.html"
+  },
+  "action": {
+    "default_title": "LeAI Assistant",
+    "default_popup": "side-panel/panel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

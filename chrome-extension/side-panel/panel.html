@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LeAI Assistant</title>
+<link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+<div class="header">
+  <span>🤖 LeAI</span>
+  <span class="subtitle">Legacy AI Assistant</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="ocr">📷 OCR入力</button>
+  <button class="tab" data-tab="search">🔍 Web検索</button>
+  <button class="tab" data-tab="db">🗄️ DB参照</button>
+</div>
+
+<!-- OCR Tab -->
+<div class="tab-content active" id="tab-ocr">
+  <div class="section-title">伝票・請求書をスキャンして自動入力</div>
+  <div class="drop-zone" id="dropZone">
+    <div>画像をドロップ</div>
+    <div style="font-size:11px;color:#999;">またはクリックして選択</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" />
+  </div>
+  <div id="preview-wrap" style="display:none">
+    <img id="preview" style="max-width:100%;border:1px solid #ccc;margin-top:8px;" />
+  </div>
+  <button class="btn-primary" id="btnOcr" style="display:none">🔍 解析して入力</button>
+  <div id="ocr-result" class="result-box" style="display:none"></div>
+  <button class="btn-success" id="btnFill" style="display:none">✍️ フォームに入力する</button>
+</div>
+
+<!-- Search Tab -->
+<div class="tab-content" id="tab-search">
+  <div class="section-title">取引先名・品目で情報検索</div>
+
+  <label class="field-label">取引先検索</label>
+  <div style="display:flex;gap:4px;">
+    <input type="text" id="supplierQuery" placeholder="例: 山田商事" class="input-field" />
+    <button class="btn-primary" id="btnSearchSupplier">検索</button>
+  </div>
+  <div id="supplier-result" class="result-box" style="display:none"></div>
+  <button class="btn-success" id="btnFillSupplier" style="display:none">✍️ フォームに入力</button>
+
+  <hr style="margin:12px 0;border-color:#e0e0e0;" />
+
+  <label class="field-label">品目価格調査</label>
+  <div style="display:flex;gap:4px;">
+    <input type="text" id="priceQuery" placeholder="例: A4用紙 500枚" class="input-field" />
+    <button class="btn-primary" id="btnSearchPrice">調査</button>
+  </div>
+  <div id="price-result" class="result-box" style="display:none"></div>
+</div>
+
+<!-- DB Tab -->
+<div class="tab-content" id="tab-db">
+  <div class="section-title">レガシDBを参照</div>
+  <button class="btn-secondary" id="btnStats">📊 統計表示</button>
+  <div id="stats-result" class="result-box" style="display:none"></div>
+
+  <hr style="margin:12px 0;border-color:#e0e0e0;" />
+
+  <label class="field-label">取引先マスタ検索</label>
+  <div style="display:flex;gap:4px;">
+    <input type="text" id="dbSupplierSearch" placeholder="取引先名・コード" class="input-field" />
+    <button class="btn-primary" id="btnDbSearch">検索</button>
+  </div>
+  <div id="db-supplier-result" class="result-box" style="display:none"></div>
+</div>
+
+<div id="status-bar" class="status-bar">準備完了</div>
+
+<script src="panel.js"></script>
+</body>
+</html>

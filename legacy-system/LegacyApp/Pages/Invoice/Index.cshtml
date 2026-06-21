@@ -1,0 +1,37 @@
+@page
+@model LegacyApp.Pages.Invoice.IndexModel
+@{
+    ViewData["Title"] = "請求書一覧";
+}
+
+<div class="page-title">請求書管理 &gt; 請求書一覧</div>
+
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th>請求書番号</th>
+            <th>請求日</th>
+            <th>取引先名</th>
+            <th>金額 (税抜)</th>
+            <th>消費税</th>
+            <th>合計金額</th>
+            <th>支払期限</th>
+            <th>ステータス</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var inv in Model.Invoices)
+        {
+            <tr>
+                <td>@inv.InvoiceNo</td>
+                <td>@inv.InvoiceDate.ToString("yyyy/MM/dd")</td>
+                <td>@inv.SupplierName</td>
+                <td style="text-align:right;">¥@inv.Amount.ToString("N0")</td>
+                <td style="text-align:right;">¥@inv.TaxAmount.ToString("N0")</td>
+                <td style="text-align:right;">¥@inv.TotalAmount.ToString("N0")</td>
+                <td>@inv.DueDate.ToString("yyyy/MM/dd")</td>
+                <td><span class="status-badge status-@inv.Status">@inv.Status</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
